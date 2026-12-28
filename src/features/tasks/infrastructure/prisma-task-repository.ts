@@ -49,4 +49,12 @@ export class PrismaTaskRepository implements TaskRepository {
       },
     });
   }
+
+  async remove(id: string): Promise<void> {
+    await this.prisma.task.delete({
+      where: {
+        id,
+      },
+    });
+  }
 }

@@ -17,12 +17,14 @@ import {
 import { PrismaTaskRepository } from "../infrastructure/prisma-task-repository";
 import { CompleteTaskUseCase } from "../application/complete-task";
 import { ReopenTaskUseCase } from "../application/reopen-task";
+import { RemoveTaskUseCase } from "../application/remove-task";
 
 const taskRepository = new PrismaTaskRepository(prisma);
 const createTask = new CreateTaskUseCase(taskRepository);
 const listTasks = new ListTasksUseCase(taskRepository);
 const completeTask = new CompleteTaskUseCase(taskRepository);
 const reopenTask = new ReopenTaskUseCase(taskRepository);
+const removeTask = new RemoveTaskUseCase(taskRepository);
 
 export const taskRouter = router({
   list: publicProcedure.query(() => listTasks.execute()),
@@ -84,6 +86,22 @@ export const taskRouter = router({
             cause: error,
           });
         }
+        if (error instanceof TaskNotFoundError) {
+          throw new TRPCError({
+            code: "NOT_FOUND",
+            message: error.message,
+            cause: error,
+          });
+        }
+        throw error;
+      }
+    }),
+  remove: rateLimitedProcedure
+    .input(z.object({ id: z.string() }))
+    .mutation(async ({ input }) => {
+      try {
+        return await removeTask.execute(input);
+      } catch (error) {
         if (error instanceof TaskNotFoundError) {
           throw new TRPCError({
             code: "NOT_FOUND",

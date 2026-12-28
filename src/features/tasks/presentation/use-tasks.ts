@@ -5,6 +5,7 @@ import {
   type TaskPriority,
   type TaskStatus,
 } from "../domain/entities/task";
+import { toast } from "@/app/_components/ui/toast";
 
 export type TaskView = {
   id: string;
@@ -46,6 +47,7 @@ export function useCreateTask(onCreated: () => void) {
       onSuccess: async () => {
         await queryClient.invalidateQueries(trpc.task.list.queryFilter());
         onCreated();
+        toast.add({ title: "Tarefa criada com sucesso", type: "success" });
       },
     }),
   );

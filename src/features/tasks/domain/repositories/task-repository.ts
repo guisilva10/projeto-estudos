@@ -5,4 +5,5 @@ export interface TaskRepository {
   findAll(): Promise<Task[]>;
   findById(id: string): Promise<Task | null>;
   update(task: Task): Promise<void>;
+  remove(id: string): Promise<void>;
 }
