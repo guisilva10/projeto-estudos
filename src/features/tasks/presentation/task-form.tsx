@@ -1,14 +1,9 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
+import { Button } from "@/app/_components/ui/button";
 import { Field, FieldError, FieldLabel } from "@/app/_components/ui/field";
 import { Input } from "@/app/_components/ui/input";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from "@/app/_components/ui/input-group";
 import {
   NativeSelect,
   NativeSelectOption,
@@ -42,32 +37,19 @@ export function TaskForm({ onCreated }: TaskFormProps) {
         <FieldLabel htmlFor="title" className="sr-only">
           Nova tarefa
         </FieldLabel>
-        <InputGroup className="h-14 rounded-xl">
-          <InputGroupInput
-            id="title"
-            className="h-full px-4 md:text-base"
-            placeholder="O que vai fazer hoje?"
-            autoComplete="off"
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
-            aria-invalid={error !== null}
-            aria-describedby="title-error"
-          />
-          <InputGroupAddon align="inline-end">
-            <InputGroupButton
-              type="submit"
-              variant="default"
-              size="sm"
-              className="h-11 rounded-lg px-4"
-              disabled={isPending}
-            >
-              {isPending ? "Salvando..." : "Adicionar"}
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
+        <Input
+          id="title"
+          className="h-12 px-4 md:text-base"
+          placeholder="O que precisa ser feito?"
+          autoComplete="off"
+          value={title}
+          onChange={(event) => setTitle(event.target.value)}
+          aria-invalid={error !== null}
+          aria-describedby="title-error"
+        />
         <FieldError id="title-error">{error?.message}</FieldError>
       </Field>
-      <div className="grid grid-cols-[2fr_3fr] gap-3 sm:max-w-sm">
+      <div className="grid grid-cols-[2fr_3fr] gap-3">
         <Field>
           <FieldLabel htmlFor="priority">Prioridade</FieldLabel>
           <NativeSelect
@@ -93,6 +75,14 @@ export function TaskForm({ onCreated }: TaskFormProps) {
             onChange={(event) => setDueDate(event.target.value)}
           />
         </Field>
+        <Button
+          type="submit"
+          variant="glossy"
+          className="col-span-2 h-11"
+          disabled={isPending}
+        >
+          {isPending ? "Salvando..." : "Adicionar"}
+        </Button>
       </div>
     </form>
   );

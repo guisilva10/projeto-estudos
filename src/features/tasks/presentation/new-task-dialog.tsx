@@ -17,8 +17,11 @@ export function NewTaskDialog() {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger render={<Button className="h-11 px-4" />}>
-        <PlusIcon aria-hidden="true" />
+      <DialogTrigger render={<Button variant="glossy" className="h-11 gap-2.5 pr-5 pl-2" />}>
+        <PlusIcon
+          aria-hidden="true"
+          className="transition-transform duration-200 ease-out group-hover/button:rotate-90 motion-reduce:transition-none"
+        />
         Nova tarefa
       </DialogTrigger>
       <DialogContent>

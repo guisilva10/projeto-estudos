@@ -44,17 +44,17 @@ export async function DailyGreeting() {
   });
 
   return (
-    <header className="flex min-h-36 flex-col gap-3">
+    <header className="flex min-h-21 flex-col gap-1">
       <time
         dateTime={isoDate}
         className="text-sm text-muted-foreground first-letter:uppercase"
       >
         {today}
       </time>
-      <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+      <h1 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">
         {getGreeting(hour)}
       </h1>
-      <p className="text-lg text-pretty text-muted-foreground">
+      <p className="text-pretty text-muted-foreground">
         {getDailyQuote(isoDate)}
       </p>
     </header>

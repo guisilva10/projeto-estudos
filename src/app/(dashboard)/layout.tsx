@@ -16,7 +16,7 @@ export default function DashboardLayout({ children }: LayoutProps<"/">) {
             aria-label="Abrir ou fechar menu"
           />
         </div>
-        <div className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-8 px-5 pt-4 pb-16 md:px-8">
+        <div className="flex w-full flex-1 flex-col gap-6 px-4 pt-2 pb-16 md:px-8">
           {children}
         </div>
       </SidebarInset>

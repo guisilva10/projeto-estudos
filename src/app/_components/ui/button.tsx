@@ -17,6 +17,8 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        glossy:
+          "rounded-full border-0 bg-primary bg-linear-to-b from-white/35 to-transparent to-60% font-semibold text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.6),0_3px_0_var(--glossy-edge),0_8px_16px_-6px_var(--glossy-edge)] transition-[translate,box-shadow,filter] duration-150 ease-out [--glossy-edge:color-mix(in_oklch,var(--primary),black_28%)] hover:brightness-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-ring active:translate-y-0.5 active:shadow-[inset_0_1px_0_rgb(255_255_255/0.4),0_1px_0_var(--glossy-edge),0_2px_4px_-2px_var(--glossy-edge)] [&_svg]:size-7! [&_svg]:rounded-full [&_svg]:bg-[radial-gradient(circle_at_32%_25%,#7fa8f0,#1e4fa8_38%,#001a49_85%)] [&_svg]:p-1.5 [&_svg]:text-white",
       },
       size: {
         default:

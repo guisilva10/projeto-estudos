@@ -4,11 +4,12 @@ import { TableCell, TableRow } from "@/app/_components/ui/table";
 import { DueDateLabel, PriorityLabel } from "./task-meta";
 import type { TaskView } from "./use-tasks";
 import { useToggleTask } from "./use-toggle-task";
+import { RemoveTaskButton } from "./remove-task-button";
 
 const STATUSES = {
-  todo: { label: "A fazer", variant: "outline" },
-  in_progress: { label: "Em andamento", variant: "default" },
-  done: { label: "Concluída", variant: "ghost" },
+  todo: { label: "A fazer", dot: "border-[1.5px] border-muted-foreground" },
+  in_progress: { label: "Em andamento", dot: "bg-primary" },
+  done: { label: "Concluída", dot: "bg-success" },
 } as const;
 
 const createdAtFormatter = new Intl.DateTimeFormat("pt-BR", {
@@ -34,7 +35,11 @@ export function TaskRow({ task }: { task: TaskView }) {
         />
       </TableCell>
       <TableCell className="whitespace-normal wrap-anywhere">
-        <span className={isDone ? "text-muted-foreground line-through" : ""}>
+        <span
+          className={
+            isDone ? "text-muted-foreground line-through" : "font-medium"
+          }
+        >
           {task.title}
         </span>
         {error && (
@@ -44,7 +49,13 @@ export function TaskRow({ task }: { task: TaskView }) {
         )}
       </TableCell>
       <TableCell>
-        <Badge variant={status.variant}>{status.label}</Badge>
+        <Badge variant="outline" className="h-6 gap-1.5 bg-card">
+          <span
+            aria-hidden="true"
+            className={`size-2 rounded-full ${status.dot}`}
+          />
+          {status.label}
+        </Badge>
       </TableCell>
       <TableCell>
         <PriorityLabel priority={task.priority} />
@@ -54,6 +65,9 @@ export function TaskRow({ task }: { task: TaskView }) {
       </TableCell>
       <TableCell className="hidden text-muted-foreground tabular-nums lg:table-cell">
         {createdAtFormatter.format(new Date(task.createdAt))}
+      </TableCell>
+      <TableCell className="py-1">
+        <RemoveTaskButton task={task} />
       </TableCell>
     </TableRow>
   );
