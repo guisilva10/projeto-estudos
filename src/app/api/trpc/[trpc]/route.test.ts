@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { CreateTaskUseCase } from "@/features/tasks/application/create-task";
 import {
   EMPTY_TITLE_MESSAGE,
   type Task,
@@ -113,11 +114,13 @@ describe("input validation", () => {
     ["   ", EMPTY_TITLE_MESSAGE],
     ["a".repeat(121), TITLE_TOO_LONG_MESSAGE],
   ])("returns the domain message for title %j", async (title, message) => {
+    const execute = vi.spyOn(CreateTaskUseCase.prototype, "execute");
     const { status, body } = await create(title);
 
     expect(status).toBe(400);
     expect(body.error.message).toBe(message);
-    expect(fake.prisma.task.create).not.toHaveBeenCalled();
+    // The domain rejects with the same message, so prove Zod stopped it first.
+    expect(execute).not.toHaveBeenCalled();
     expect(console.error).not.toHaveBeenCalled();
   });
 
