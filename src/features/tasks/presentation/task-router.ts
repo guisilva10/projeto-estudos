@@ -2,9 +2,9 @@ import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { prisma } from "@/shared/infrastructure/prisma";
 import {
-  publicProcedure,
-  rateLimitedProcedure,
+  readProcedure,
   router,
+  writeProcedure,
 } from "@/shared/infrastructure/trpc";
 import { CreateTaskUseCase } from "../application/create-task";
 import { ListTasksUseCase } from "../application/list-tasks";
@@ -14,6 +14,11 @@ import {
   TaskNotDone,
   TaskNotFoundError,
 } from "../domain/errors/task-errors";
+import {
+  EMPTY_TITLE_MESSAGE,
+  MAX_TITLE_LENGTH,
+  TITLE_TOO_LONG_MESSAGE,
+} from "../domain/entities/task";
 import { PrismaTaskRepository } from "../infrastructure/prisma-task-repository";
 import { CompleteTaskUseCase } from "../application/complete-task";
 import { ReopenTaskUseCase } from "../application/reopen-task";
@@ -26,14 +31,22 @@ const completeTask = new CompleteTaskUseCase(taskRepository);
 const reopenTask = new ReopenTaskUseCase(taskRepository);
 const removeTask = new RemoveTaskUseCase(taskRepository);
 
+const taskIdInput = z.object({
+  id: z.uuid("Identificador de tarefa inválido"),
+});
+
 export const taskRouter = router({
-  list: publicProcedure.query(() => listTasks.execute()),
-  create: rateLimitedProcedure
+  list: readProcedure.query(() => listTasks.execute()),
+  create: writeProcedure
     .input(
       z.object({
-        title: z.string(),
-        priority: z.enum(["low", "medium", "high"]),
-        dueDate: z.iso.date().nullable(),
+        title: z
+          .string(EMPTY_TITLE_MESSAGE)
+          .trim()
+          .min(1, EMPTY_TITLE_MESSAGE)
+          .max(MAX_TITLE_LENGTH, TITLE_TOO_LONG_MESSAGE),
+        priority: z.enum(["low", "medium", "high"], "Prioridade inválida"),
+        dueDate: z.iso.date("Data inválida").nullable(),
       }),
     )
     .mutation(async ({ input }) => {
@@ -50,8 +63,8 @@ export const taskRouter = router({
         throw error;
       }
     }),
-  complete: rateLimitedProcedure
-    .input(z.object({ id: z.string() }))
+  complete: writeProcedure
+    .input(taskIdInput)
     .mutation(async ({ input }) => {
       try {
         return await completeTask.execute(input);
@@ -73,8 +86,8 @@ export const taskRouter = router({
         throw error;
       }
     }),
-  reopen: rateLimitedProcedure
-    .input(z.object({ id: z.string() }))
+  reopen: writeProcedure
+    .input(taskIdInput)
     .mutation(async ({ input }) => {
       try {
         return await reopenTask.execute(input);
@@ -96,8 +109,8 @@ export const taskRouter = router({
         throw error;
       }
     }),
-  remove: rateLimitedProcedure
-    .input(z.object({ id: z.string() }))
+  remove: writeProcedure
+    .input(taskIdInput)
     .mutation(async ({ input }) => {
       try {
         return await removeTask.execute(input);

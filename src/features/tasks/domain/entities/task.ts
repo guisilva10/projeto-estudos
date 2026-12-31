@@ -4,7 +4,9 @@ import {
   TaskNotDone,
 } from "../errors/task-errors";
 
-const MAX_TITLE_LENGTH = 120;
+export const MAX_TITLE_LENGTH = 120;
+export const EMPTY_TITLE_MESSAGE = "Digite um título para a tarefa";
+export const TITLE_TOO_LONG_MESSAGE = `O título pode ter no máximo ${MAX_TITLE_LENGTH} caracteres`;
 
 export type TaskStatus = "todo" | "in_progress" | "done";
 export type TaskPriority = "low" | "medium" | "high";
@@ -27,13 +29,11 @@ export function createTask(input: CreateTaskInput): Task {
   const title = input.title.trim();
 
   if (title.length > MAX_TITLE_LENGTH) {
-    throw new InvalidTaskTitleError(
-      `O título pode ter no máximo ${MAX_TITLE_LENGTH} caracteres`,
-    );
+    throw new InvalidTaskTitleError(TITLE_TOO_LONG_MESSAGE);
   }
 
   if (title === "") {
-    throw new InvalidTaskTitleError("Digite um título para a tarefa");
+    throw new InvalidTaskTitleError(EMPTY_TITLE_MESSAGE);
   }
 
   return {
