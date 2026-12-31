@@ -9,6 +9,10 @@ const handler = (req: Request) =>
     createContext: () => ({
       ip: req.headers.get("x-forwarded-for") ?? "unknown",
     }),
+    onError: ({ error, path, type }) => {
+      if (error.code !== "INTERNAL_SERVER_ERROR") return;
+      console.error("tRPC internal error", { path, type }, error.cause ?? error);
+    },
   });
 
 export { handler as GET, handler as POST };
